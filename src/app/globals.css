@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------
+   Brand tokens: white, navy and green. Use these names everywhere
+   (bg-navy, text-green-ink, border-line ...); no one-off hex values.
+
+   Contrast (WCAG 2.2 AA): every text/background pair used is 4.5:1 or better.
+------------------------------------------------------------------- */
+@theme {
+  /* Headings, body text and dark panels (17:1 on white). */
+  --color-navy: #0f1730;
+  /* Raised surfaces on navy. */
+  --color-navy-soft: #1b2647;
+  /* Bright green: buttons with navy text, underlines and icons on navy. */
+  --color-green: #1faa4f;
+  --color-green-bright: #3ccb6c;
+  /* Green for buttons with white text and for small green text (5.4:1 on white). */
+  --color-green-ink: #117a36;
+  --color-green-hover: #0c5f29;
+  /* Tint behind icons. */
+  --color-green-soft: #e2f5e9;
+  /* Grey-blue section background. */
+  --color-surface: #f0f3f8;
+  /* Secondary text (7:1 or better on white and on surface). */
+  --color-muted: #47526a;
+  --color-line: #d5dde9;
+  /* Secondary text on navy. */
+  --color-on-navy: #cdd5e6;
+
+  --shadow-card: 0 1px 2px rgb(15 23 48 / 0.05), 0 10px 28px rgb(15 23 48 / 0.07);
+}
+
+@theme inline {
+  --font-sans: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    /* Keep section headings clear of the sticky header when a menu link is used. */
+    scroll-padding-top: 5.5rem;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+  body {
+    color: var(--color-navy);
+    background: #fff;
+  }
+  h1,
+  h2,
+  h3 {
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-green);
+    outline-offset: 3px;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+}
+
+@layer components {
+  .container-x {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 72rem;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 640px) {
+    .container-x {
+      padding-inline: 2rem;
+    }
+  }
+  .section {
+    padding-block: 4rem;
+  }
+  @media (min-width: 1024px) {
+    .section {
+      padding-block: 6rem;
+    }
+  }
+  .section-title {
+    font-size: 1.75rem;
+    line-height: 1.2;
+  }
+  @media (min-width: 640px) {
+    .section-title {
+      font-size: 2.25rem;
+    }
+  }
+  /* Green marker under the key words of a heading. */
+  .underline-green {
+    text-decoration: underline;
+    text-decoration-color: var(--color-green);
+    text-decoration-thickness: 0.14em;
+    text-underline-offset: 0.16em;
+  }
+}

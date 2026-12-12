@@ -10,6 +10,9 @@ export const metadata: Metadata = {
   title: { default: site.title, template: `%s | ${site.name}` },
   description: site.description,
   applicationName: site.name,
+  creator: site.name,
+  publisher: site.name,
+  category: "Business services",
   keywords: [
     "WPS services UAE",
     "WPS services Dubai",
@@ -24,6 +27,7 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
   verification: {
     ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION } : {}),
+    ...(process.env.NEXT_PUBLIC_YANDEX_SITE_VERIFICATION ? { yandex: process.env.NEXT_PUBLIC_YANDEX_SITE_VERIFICATION } : {}),
     ...(process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION
       ? { other: { "msvalidate.01": process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION } }
       : {}),

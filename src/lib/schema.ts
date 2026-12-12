@@ -1,13 +1,19 @@
-import { faqs, services } from "@/lib/content";
+import { faqs, services, steps } from "@/lib/content";
 import { emirates, site } from "@/lib/site";
 
-/** schema.org data for the page: the business, its services, the page itself and the FAQs. */
+const slug = (text: string) => text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+/** schema.org data for the page: the business, its services, the page itself, the steps and the FAQs. */
 export function siteGraph() {
   const business = `${site.url}/#business`;
+  const website = `${site.url}/#website`;
+  const image = `${site.url}/opengraph-image`;
   const areaServed = [
     { "@type": "Country", name: "United Arab Emirates" },
     ...emirates.map((name) => ({ "@type": "AdministrativeArea", name })),
   ];
+  const serviceId = (title: string) => `${site.url}/#service-${slug(title)}`;
+
   return {
     "@context": "https://schema.org",
     "@graph": [
@@ -17,10 +23,11 @@ export function siteGraph() {
         name: site.name,
         url: site.url,
         description: site.description,
-        image: `${site.url}/opengraph-image`,
-        logo: `${site.url}/icon.svg`,
+        image,
+        logo: `${site.url}/apple-icon.png`,
         telephone: `+${site.whatsapp}`,
         ...(site.email ? { email: site.email } : {}),
+        ...(site.hours ? { openingHours: site.hours } : {}),
         address: {
           "@type": "PostalAddress",
           streetAddress: site.address.street,
@@ -41,17 +48,25 @@ export function siteGraph() {
         hasOfferCatalog: {
           "@type": "OfferCatalog",
           name: "WPS services",
-          itemListElement: services.map((s) => ({
-            "@type": "Offer",
-            itemOffered: { "@type": "Service", name: s.title, description: s.text, areaServed, provider: { "@id": business } },
-          })),
+          itemListElement: services.map((s) => ({ "@type": "Offer", itemOffered: { "@id": serviceId(s.title) } })),
         },
       },
+      ...services.map((s) => ({
+        "@type": "Service",
+        "@id": serviceId(s.title),
+        name: s.title,
+        serviceType: s.title,
+        description: s.text,
+        provider: { "@id": business },
+        areaServed,
+        audience: { "@type": "BusinessAudience", name: "Companies based in the United Arab Emirates" },
+      })),
       {
         "@type": "WebSite",
-        "@id": `${site.url}/#website`,
+        "@id": website,
         url: site.url,
         name: site.name,
+        description: site.description,
         inLanguage: "en-AE",
         publisher: { "@id": business },
       },
@@ -63,8 +78,18 @@ export function siteGraph() {
         description: site.description,
         inLanguage: "en-AE",
         dateModified: site.updated,
-        isPartOf: { "@id": `${site.url}/#website` },
+        isPartOf: { "@id": website },
         about: { "@id": business },
+        mainEntity: { "@id": business },
+        primaryImageOfPage: { "@type": "ImageObject", url: image, width: 1200, height: 630 },
+        // The parts of the page that answer "what is this?" in a sentence or two.
+        speakable: { "@type": "SpeakableSpecification", cssSelector: ["h1", "#intro"] },
+      },
+      {
+        "@type": "HowTo",
+        "@id": `${site.url}/#process`,
+        name: "How to get WPS services for a UAE company",
+        step: steps.map((s, i) => ({ "@type": "HowToStep", position: i + 1, name: s.title, text: s.text })),
       },
       {
         "@type": "FAQPage",

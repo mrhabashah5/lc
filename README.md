@@ -20,6 +20,8 @@ npm run build    # production build
 | Colours and shared styles | `src/app/globals.css` |
 | Structured data for search engines | `src/lib/schema.ts` |
 | Share image | `src/app/opengraph-image.tsx` |
+| Summary for AI assistants (`/llms.txt`) | `src/app/llms.txt/route.ts` |
+| Crawler rules (`/robots.txt`) | `src/app/robots.ts` |
 
 ## Settings
 

@@ -157,7 +157,7 @@ export default function HomePage() {
                 WPS Services for <span className="underline-green">UAE Companies</span>
               </h1>
               <p className="mt-5 text-xl font-bold text-balance text-green-ink sm:text-2xl">Simplify your monthly salary processing!</p>
-              <p className="mt-5 text-lg leading-relaxed text-muted">
+              <p id="intro" className="mt-5 text-lg leading-relaxed text-muted">
                 Looking for professional WPS services in the UAE? We provide WPS and salary processing assistance to businesses,
                 helping companies manage their monthly salary processing requirements conveniently and efficiently.
               </p>

@@ -1,4 +1,4 @@
-import { faqs, services, steps } from "@/lib/content";
+import { faqs, guideSources, services, steps } from "@/lib/content";
 import { emirates, site } from "@/lib/site";
 
 const slug = (text: string) => text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -21,6 +21,7 @@ export function siteGraph() {
         "@type": "ProfessionalService",
         "@id": business,
         name: site.name,
+        alternateName: `${site.name} WPS Services`,
         url: site.url,
         description: site.description,
         disambiguatingDescription: site.about,
@@ -28,7 +29,13 @@ export function siteGraph() {
         logo: `${site.url}/apple-icon.png`,
         telephone: `+${site.whatsapp}`,
         ...(site.email ? { email: site.email } : {}),
-        ...(site.hours ? { openingHours: site.hours } : {}),
+        ...(site.licence ? { identifier: { "@type": "PropertyValue", name: "Trade licence number", value: site.licence } } : {}),
+        openingHoursSpecification: {
+          "@type": "OpeningHoursSpecification",
+          dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+          opens: "00:00",
+          closes: "23:59",
+        },
         address: {
           "@type": "PostalAddress",
           streetAddress: site.address.street,
@@ -37,7 +44,14 @@ export function siteGraph() {
           addressCountry: site.address.countryCode,
         },
         areaServed,
-        knowsAbout: ["Wage Protection System (WPS)", "WPS salary file (SIF) preparation", "Salary processing", "Payroll"],
+        knowsAbout: [
+          "Wage Protection System (WPS)",
+          "WPS salary file (SIF) preparation",
+          "WPS registration",
+          "MOHRE wage payment rules",
+          "Salary processing",
+          "Payroll",
+        ],
         contactPoint: {
           "@type": "ContactPoint",
           contactType: "customer service",
@@ -79,6 +93,9 @@ export function siteGraph() {
         description: site.description,
         inLanguage: "en-AE",
         dateModified: site.updated,
+        lastReviewed: site.updated,
+        // The official texts the employer guide is written from.
+        citation: guideSources.map((s) => ({ "@type": "CreativeWork", name: s.label, url: s.href })),
         isPartOf: { "@id": website },
         about: { "@id": business },
         mainEntity: { "@id": business },

@@ -1,19 +1,23 @@
 import {
   ArrowRight,
+  BadgeCheck,
   Banknote,
   Briefcase,
   Building2,
+  CalendarClock,
   Check,
   ClipboardList,
   Clock,
   FileSpreadsheet,
   Handshake,
   HardHat,
+  Landmark,
   Mail,
   MapPin,
   MessageCircle,
   Plus,
   ReceiptText,
+  ShieldCheck,
   ShoppingBag,
   SprayCan,
   Store,
@@ -21,12 +25,25 @@ import {
   UtensilsCrossed,
 } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 import { Analytics } from "@/components/Analytics";
+import { EnquiryForm } from "@/components/EnquiryForm";
 import { JsonLd } from "@/components/JsonLd";
 import { Logo } from "@/components/Logo";
 import { WhatsAppCta } from "@/components/WhatsAppCta";
-import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
-import { businessTypes, disclaimer, faqs, reasons, services, steps } from "@/lib/content";
+import {
+  businessTypes,
+  disclaimer,
+  faqs,
+  guideReviewed,
+  guideSources,
+  guideTopics,
+  lateMeasures,
+  reasons,
+  services,
+  steps,
+  wageRules,
+} from "@/lib/content";
 import { siteGraph } from "@/lib/schema";
 import { addressLine, emirates, site, whatsappDisplay, whatsappHref } from "@/lib/site";
 
@@ -34,6 +51,7 @@ const nav = [
   { href: "#services", label: "Services" },
   { href: "#why-us", label: "Why Us" },
   { href: "#process", label: "Process" },
+  { href: "#wps-guide", label: "WPS Guide" },
   { href: "#faq", label: "FAQ" },
   { href: "#contact", label: "Contact" },
 ];
@@ -41,6 +59,7 @@ const nav = [
 const serviceIcons = [FileSpreadsheet, Banknote, Users, Briefcase];
 const businessIcons = [Building2, ShoppingBag, HardHat, UtensilsCrossed, Store, SprayCan, Briefcase];
 const stepIcons = [MessageCircle, ClipboardList, ReceiptText, Handshake];
+const guideIcons = [ShieldCheck, Building2, Landmark, FileSpreadsheet];
 
 const emirateList = `${emirates.slice(0, -1).join(", ")} and ${emirates.at(-1)}`;
 
@@ -50,10 +69,10 @@ function Eyebrow({ children, onDark = false }: { children: React.ReactNode; onDa
   );
 }
 
-/** Hero picture: Dubai's skyline, with two small cards that tie it to the service. */
+/** Right side of the hero: the enquiry form on top of a photo of Dubai's skyline. */
 function HeroVisual() {
   return (
-    <div className="relative isolate flex min-h-[340px] flex-col justify-end overflow-hidden bg-navy p-5 sm:min-h-[440px] sm:justify-between sm:p-8 lg:min-h-[560px]">
+    <div className="relative isolate flex items-center justify-center overflow-hidden bg-navy px-5 py-10 sm:px-8 sm:py-12 lg:px-10">
       {/* Served as-is: the file is already a small WebP, so re-encoding it would only lose quality. */}
       <Image
         src="/dubai-business-bay-skyline.webp"
@@ -65,37 +84,9 @@ function HeroVisual() {
         sizes="(min-width: 1024px) 50vw, 100vw"
         className="-z-20 object-cover object-[50%_20%]"
       />
-      {/* Darkens the sky and the water so the cards on top stay easy to read. */}
-      <div className="absolute inset-0 -z-10 bg-[linear-gradient(to_bottom,rgb(15_23_48/0.6),rgb(15_23_48/0.1)_32%,rgb(15_23_48/0.15)_55%,rgb(15_23_48/0.96))]" />
-
-      <p aria-hidden="true" className="hidden items-center gap-2 self-start rounded-full bg-white px-4 py-2 text-sm font-bold text-navy shadow-lg sm:inline-flex">
-        <MapPin size={16} className="text-green-ink" /> WPS salary processing in Dubai
-      </p>
-
-      <div aria-hidden="true" className="w-full max-w-sm space-y-3">
-        <div className="flex items-center gap-3 rounded-xl bg-white p-4 shadow-2xl">
-          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-green-soft text-green-ink">
-            <FileSpreadsheet size={22} />
-          </span>
-          <span className="flex-1 leading-tight">
-            <span className="block font-bold">WPS salary file</span>
-            <span className="block text-sm text-muted">Monthly processing</span>
-          </span>
-          <span className="inline-flex items-center gap-1 rounded-md bg-green-ink px-2.5 py-1 text-xs font-bold text-white">
-            <Check size={13} strokeWidth={3.5} /> Prepared
-          </span>
-        </div>
-        {/* Phones already have the fixed WhatsApp bar, so this card is left out there. */}
-        <div className="hidden items-center gap-3 rounded-xl bg-navy-soft p-4 text-white ring-1 ring-white/15 sm:flex">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-green text-navy">
-            <WhatsAppIcon size={20} />
-          </span>
-          <span className="leading-tight">
-            <span className="block font-bold">Talk to our team</span>
-            <span className="block text-sm text-on-navy">Support for companies across the UAE</span>
-          </span>
-        </div>
-      </div>
+      {/* Darkens the photo so the white form stands out. */}
+      <div className="absolute inset-0 -z-10 bg-navy/55" />
+      <EnquiryForm />
     </div>
   );
 }
@@ -105,7 +96,8 @@ export default function HomePage() {
     { icon: MapPin, label: "Address", value: `${addressLine}.` },
     { icon: MessageCircle, label: "WhatsApp", value: whatsappDisplay, href: whatsappHref },
     ...(site.email ? [{ icon: Mail, label: "Email", value: site.email, href: `mailto:${site.email}` }] : []),
-    ...(site.hours ? [{ icon: Clock, label: "Business Hours", value: site.hours }] : []),
+    { icon: Clock, label: "Business Hours", value: site.hours },
+    ...(site.licence ? [{ icon: BadgeCheck, label: "Trade Licence No.", value: site.licence }] : []),
   ];
 
   return (
@@ -121,7 +113,7 @@ export default function HomePage() {
         <div className="container-x flex h-[4.5rem] items-center justify-between gap-4">
           <Logo />
           <nav aria-label="Main" className="hidden lg:block">
-            <ul className="flex items-center gap-8">
+            <ul className="flex items-center gap-6 xl:gap-8">
               {nav.map((n) => (
                 <li key={n.href}>
                   <a href={n.href} className="font-semibold text-navy underline-offset-8 hover:text-green-ink hover:underline">
@@ -149,7 +141,8 @@ export default function HomePage() {
               </h1>
               <p className="mt-5 text-xl font-bold text-balance text-green-ink sm:text-2xl">Simplify your monthly salary processing!</p>
               <p id="intro" className="mt-5 text-lg leading-relaxed text-muted">
-                Looking for professional WPS services in the UAE? We provide WPS and salary processing assistance to businesses,
+                Looking for professional WPS services in the UAE? {site.name} provides WPS and salary processing assistance to
+                businesses,
                 helping companies manage their monthly salary processing requirements conveniently and efficiently.
               </p>
               <p className="mt-4 text-lg leading-relaxed text-muted">
@@ -163,7 +156,7 @@ export default function HomePage() {
                 </a>
               </div>
               <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold text-navy">
-                {["Small and large companies", "Across the UAE", "Quotation on WhatsApp"].map((t) => (
+                {["Small and large companies", "Across the UAE", "Quotation on WhatsApp", site.hours].map((t) => (
                   <li key={t} className="flex items-center gap-2">
                     <Check size={18} strokeWidth={3} className="text-green-ink" aria-hidden="true" />
                     {t}
@@ -298,6 +291,103 @@ export default function HomePage() {
           </div>
         </section>
 
+        {/* Employer guide. The rules and their sources are in src/lib/content.ts. */}
+        <section id="wps-guide" className="section bg-surface">
+          <div className="container-x">
+            <div className="mx-auto max-w-3xl text-center">
+              <Eyebrow>WPS guide</Eyebrow>
+              <h2 className="section-title mt-3">WPS in the UAE: A Short Guide for Employers</h2>
+              <p className="mt-4 text-lg text-muted">
+                What the Wage Protection System is, who must use it, how the salary file works, and what the Ministry of Human
+                Resources and Emiratisation (MOHRE) does when salaries are paid late.
+              </p>
+            </div>
+
+            <div className="mt-12 grid gap-5 md:grid-cols-2">
+              {guideTopics.map((t, i) => {
+                const Icon = guideIcons[i];
+                return (
+                  <article key={t.id} id={t.id} className="rounded-lg border border-line bg-white p-6 shadow-card sm:p-8">
+                    <span className="flex h-12 w-12 items-center justify-center rounded-lg bg-green-soft text-green-ink">
+                      <Icon size={24} aria-hidden="true" />
+                    </span>
+                    <h3 className="mt-5 text-xl">{t.title}</h3>
+                    {t.paragraphs.map((p) => (
+                      <p key={p} className="mt-3 leading-relaxed text-muted">
+                        {p}
+                      </p>
+                    ))}
+                    {t.list ? (
+                      <ul className="mt-3 space-y-2">
+                        {t.list.map((item) => (
+                          <li key={item} className="flex items-start gap-2.5 leading-relaxed text-muted">
+                            <Check size={18} strokeWidth={3} className="mt-1 shrink-0 text-green-ink" aria-hidden="true" />
+                            {item}
+                          </li>
+                        ))}
+                      </ul>
+                    ) : null}
+                  </article>
+                );
+              })}
+            </div>
+
+            <article id="wps-deadline-fines" className="mt-5 rounded-lg border border-line bg-white p-6 shadow-card sm:p-8">
+              <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-navy text-white">
+                  <CalendarClock size={24} aria-hidden="true" />
+                </span>
+                <h3 className="text-2xl">WPS Salary Deadline, Fines and Late-Payment Measures</h3>
+              </div>
+              <dl className="mt-6 grid gap-4 md:grid-cols-2">
+                {wageRules.map((r) => (
+                  <div key={r.label} className="rounded-lg bg-surface p-5">
+                    <dt className="text-sm font-bold tracking-widest text-green-ink uppercase">{r.label}</dt>
+                    <dd className="mt-2 leading-relaxed">{r.text}</dd>
+                  </div>
+                ))}
+              </dl>
+              <p className="mt-8 text-lg font-bold">What MOHRE does when wages are late</p>
+              <p className="mt-1 text-muted">Each step is counted in days after the salary due date.</p>
+              <ol className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                {lateMeasures.map((m) => (
+                  <li key={m.when} className="rounded-lg border border-line p-5">
+                    <span className="inline-block rounded-md bg-navy px-2.5 py-1 text-sm font-bold text-white">{m.when}</span>
+                    <p className="mt-3 leading-relaxed font-semibold">{m.measure}</p>
+                    <p className="mt-2 text-sm leading-relaxed text-muted">Applies to: {m.appliesTo}.</p>
+                  </li>
+                ))}
+              </ol>
+              <p className="mt-6 leading-relaxed text-muted">
+                The resolution does not list fine amounts. Fines are applied under Cabinet Resolution No. 21 of 2020.
+              </p>
+            </article>
+
+            <div className="mt-8 text-sm leading-relaxed text-muted">
+              <p className="font-bold text-navy">Sources, reviewed on {guideReviewed}</p>
+              <ul className="mt-2 space-y-1">
+                {guideSources.map((s) => (
+                  <li key={s.href}>
+                    <a href={s.href} target="_blank" rel="noopener noreferrer" className="font-semibold text-green-ink underline underline-offset-4">
+                      {s.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-3 max-w-4xl">
+                This guide is general information and is not legal advice. Rules can change, so please confirm the current
+                requirements with MOHRE or with your bank. {site.name} is an independent business. It is not part of MOHRE or
+                the Central Bank of the UAE, and those bodies do not endorse it.
+              </p>
+            </div>
+
+            <div className="mt-10 flex flex-col items-center gap-5 rounded-lg bg-white p-6 text-center shadow-card sm:flex-row sm:justify-between sm:p-8 sm:text-left">
+              <p className="text-2xl font-bold">Need help with your WPS salary file?</p>
+              <WhatsAppCta className="w-full sm:w-auto">Ask Us on WhatsApp</WhatsAppCta>
+            </div>
+          </div>
+        </section>
+
         {/* Call to action */}
         <section className="bg-navy text-white">
           <div className="container-x section flex flex-col items-center text-center">
@@ -350,7 +440,7 @@ export default function HomePage() {
         <section id="contact" className="section bg-white">
           <div className="container-x grid gap-10 lg:grid-cols-2 lg:gap-16">
             <div>
-              <Eyebrow>Contact us</Eyebrow>
+              <Eyebrow>Contact {site.name}</Eyebrow>
               <h2 className="section-title mt-3">WPS Services for UAE Businesses</h2>
               <address className="mt-8 not-italic">
                 <ul className="space-y-5">
@@ -409,7 +499,10 @@ export default function HomePage() {
           </div>
           <p className="mt-8 border-t border-white/15 pt-8 text-sm leading-relaxed italic">{disclaimer}</p>
           <p className="mt-4 text-sm">
-            © {site.updated.slice(0, 4)} {site.name}. {addressLine}.
+            © {site.updated.slice(0, 4)} {site.name}. {addressLine}.{site.licence ? ` Trade licence no. ${site.licence}.` : ""}{" "}
+            <Link href="/privacy" className="font-semibold text-white underline underline-offset-4">
+              Privacy and legal notice
+            </Link>
           </p>
         </div>
       </footer>

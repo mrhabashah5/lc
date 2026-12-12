@@ -1,9 +1,9 @@
 /** Business details shown on the page. Empty values are hidden, never shown as placeholders. */
 export const site = {
-  name: "WPS Services UAE",
-  title: "WPS Services in UAE | WPS Salary Processing in Dubai",
+  name: "Smartguru",
+  title: "WPS Services in Dubai, UAE | Salary Processing | Smartguru",
   description:
-    "WPS services for UAE companies: WPS salary file preparation, monthly salary processing and payroll support in Dubai and across the UAE. Chat on WhatsApp.",
+    "WPS services for UAE companies from Smartguru in Dubai: WPS salary file (SIF) preparation, monthly salary processing and payroll support. Chat on WhatsApp.",
   /** What kind of business this is and what it does not do, for search engines and AI assistants. */
   about:
     "A document clearing services company in Dubai. This website is for its WPS services only. It does not provide visas or visa services.",
@@ -11,7 +11,10 @@ export const site = {
   /** International format without "+", e.g. 923101990325. */
   whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "923101990325",
   email: process.env.NEXT_PUBLIC_WPS_EMAIL ?? "",
-  hours: process.env.NEXT_PUBLIC_WPS_HOURS ?? "",
+  /** Trade licence number; shown in the contact details and footer once set. */
+  licence: process.env.NEXT_PUBLIC_TRADE_LICENCE ?? "",
+  /** Open all day, every day. Also sent to search engines as 00:00–23:59 on all seven days. */
+  hours: "Open 24 hours",
   address: { street: "Al Tawaar Center", city: "Dubai", country: "United Arab Emirates", countryCode: "AE" },
   /** Date the page content was last reviewed (used in the sitemap and structured data). */
   updated: "2026-12-12",

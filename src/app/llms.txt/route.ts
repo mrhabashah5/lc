@@ -1,4 +1,16 @@
-import { businessTypes, disclaimer, faqs, reasons, services, steps } from "@/lib/content";
+import {
+  businessTypes,
+  disclaimer,
+  faqs,
+  guideReviewed,
+  guideSources,
+  guideTopics,
+  lateMeasures,
+  reasons,
+  services,
+  steps,
+  wageRules,
+} from "@/lib/content";
 import { addressLine, emirates, site, whatsappDisplay } from "@/lib/site";
 
 // Plain-text summary of the site for AI assistants and answer engines (llmstxt.org format).
@@ -17,8 +29,10 @@ export function GET() {
 - Who it is for: UAE-based businesses of any size
 - Service area: United Arab Emirates (${emirates.join(", ")})
 - Address: ${addressLine}
-- Contact: WhatsApp ${whatsappDisplay} (https://wa.me/${site.whatsapp})${site.email ? `\n- Email: ${site.email}` : ""}${site.hours ? `\n- Business hours: ${site.hours}` : ""}
+- Contact: WhatsApp ${whatsappDisplay} (https://wa.me/${site.whatsapp})${site.email ? `\n- Email: ${site.email}` : ""}
+- Business hours: ${site.hours}${site.licence ? `\n- Trade licence number: ${site.licence}` : ""}
 - Pricing: service charges depend on the company's requirements; a quotation is given on request
+- Quotation form: the form on the home page opens WhatsApp with the visitor's details already typed; the website stores nothing
 - Website: ${site.url}/
 - Last reviewed: ${site.updated}
 
@@ -26,9 +40,11 @@ export function GET() {
 - [WPS services for UAE companies](${site.url}/): the full landing page
 - [Our WPS services](${site.url}/#services): what the service covers
 - [How the process works](${site.url}/#process): the four steps from first message to assistance
+- [WPS guide for employers](${site.url}/#wps-guide): what WPS is, who must use it, the SIF file, the salary deadline and late-payment measures
 - [Frequently asked questions](${site.url}/#faq): what WPS is, who the service is for and how pricing works
 - [Contact](${site.url}/#contact): address and WhatsApp number
 - [Chat on WhatsApp](https://wa.me/${site.whatsapp}): the way to enquire or ask for a quotation
+- [Privacy and legal notice](${site.url}/privacy): what the website collects and the legal notice
 
 ## Services
 ${services.map((s) => `- **${s.title}**: ${s.text}`).join("\n")}
@@ -41,6 +57,18 @@ ${list(businessTypes)}
 
 ## How the process works
 ${steps.map((s, i) => `${i + 1}. **${s.title}**: ${s.text}`).join("\n")}
+
+## WPS in the UAE: guide for employers
+${guideTopics.map((t) => `### ${t.title}\n${t.paragraphs.join(" ")}${t.list ? `\n${list(t.list)}` : ""}`).join("\n\n")}
+
+### WPS salary deadline, fines and late-payment measures
+${wageRules.map((r) => `- ${r.label}: ${r.text}`).join("\n")}
+
+What MOHRE does when wages are late (each step is counted in days after the salary due date):
+${lateMeasures.map((m) => `- ${m.when}: ${m.measure} Applies to: ${m.appliesTo}.`).join("\n")}
+
+Sources, reviewed on ${guideReviewed}:
+${guideSources.map((s) => `- [${s.label}](${s.href})`).join("\n")}
 
 ## Frequently asked questions
 ${faqs.map((f) => `### ${f.q}\n${f.a}`).join("\n\n")}

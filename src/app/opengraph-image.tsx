@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
-import { addressLine } from "@/lib/site";
+import { addressLine, site } from "@/lib/site";
 
-export const alt = "WPS Services for UAE Companies – salary processing and WPS file preparation";
+export const alt = "Smartguru – WPS services for UAE companies: salary processing and WPS file preparation";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -23,7 +23,7 @@ export default function Image() {
       >
         <div style={{ display: "flex", alignItems: "center", fontSize: 30, fontWeight: 700, color: "#3ccb6c" }}>
           <div style={{ width: 22, height: 22, borderRadius: 5, background: "#1faa4f", marginRight: 16 }} />
-          Wage Protection System (WPS) support
+          {site.name} · Wage Protection System (WPS) support
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ fontSize: 84, fontWeight: 800, lineHeight: 1.08, letterSpacing: -2 }}>WPS Services for UAE Companies</div>

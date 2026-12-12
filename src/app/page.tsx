@@ -53,7 +53,7 @@ function Eyebrow({ children, onDark = false }: { children: React.ReactNode; onDa
 /** Hero picture: Dubai's skyline, with two small cards that tie it to the service. */
 function HeroVisual() {
   return (
-    <div className="relative isolate flex min-h-[340px] items-end overflow-hidden bg-navy p-5 sm:min-h-[420px] sm:p-8 lg:min-h-[600px]">
+    <div className="relative isolate flex min-h-[340px] flex-col justify-end overflow-hidden bg-navy p-5 sm:min-h-[440px] sm:justify-between sm:p-8 lg:min-h-[560px]">
       {/* Served as-is: the file is already a small WebP, so re-encoding it would only lose quality. */}
       <Image
         src="/dubai-business-bay-skyline.webp"
@@ -63,9 +63,14 @@ function HeroVisual() {
         loading="eager"
         fetchPriority="high"
         sizes="(min-width: 1024px) 50vw, 100vw"
-        className="-z-20 object-cover object-[50%_30%]"
+        className="-z-20 object-cover object-[50%_20%]"
       />
-      <div className="absolute inset-0 -z-10 bg-linear-to-t from-navy via-navy/25 to-transparent" />
+      {/* Darkens the sky and the water so the cards on top stay easy to read. */}
+      <div className="absolute inset-0 -z-10 bg-[linear-gradient(to_bottom,rgb(15_23_48/0.6),rgb(15_23_48/0.1)_32%,rgb(15_23_48/0.15)_55%,rgb(15_23_48/0.96))]" />
+
+      <p aria-hidden="true" className="hidden items-center gap-2 self-start rounded-full bg-white px-4 py-2 text-sm font-bold text-navy shadow-lg sm:inline-flex">
+        <MapPin size={16} className="text-green-ink" /> WPS salary processing in Dubai
+      </p>
 
       <div aria-hidden="true" className="w-full max-w-sm space-y-3">
         <div className="flex items-center gap-3 rounded-xl bg-white p-4 shadow-2xl">
@@ -137,7 +142,7 @@ export default function HomePage() {
         {/* Hero */}
         <section className="bg-white">
           <div className="grid lg:grid-cols-2">
-            <div className="flex flex-col justify-center px-5 py-12 sm:px-8 lg:py-20 lg:pr-10 lg:pl-[max(2rem,calc(100%_-_34rem))]">
+            <div className="flex flex-col justify-center px-5 py-12 sm:px-8 lg:py-14 lg:pr-6 lg:pl-[max(2rem,calc(100%_-_34rem))]">
               <Eyebrow>Wage Protection System (WPS) support in Dubai</Eyebrow>
               <h1 className="mt-4 text-[2.5rem] leading-[1.1] sm:text-5xl lg:text-[3.5rem]">
                 WPS Services for <span className="underline-green">UAE Companies</span>
@@ -153,11 +158,11 @@ export default function HomePage() {
               </p>
               <div className="mt-8 flex flex-col gap-x-4 gap-y-3 sm:flex-row sm:flex-wrap sm:items-center">
                 <WhatsAppCta className="sm:whitespace-nowrap">Contact Us on WhatsApp</WhatsAppCta>
-                <a href="#services" className="inline-flex items-center justify-center gap-2 px-2 py-3 font-bold whitespace-nowrap text-navy hover:text-green-ink">
+                <a href="#services" className="inline-flex items-center justify-center gap-2 px-1 py-3 font-bold whitespace-nowrap text-navy hover:text-green-ink">
                   See our services <ArrowRight size={18} aria-hidden="true" />
                 </a>
               </div>
-              <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold text-navy">
+              <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold text-navy">
                 {["Small and large companies", "Across the UAE", "Quotation on WhatsApp"].map((t) => (
                   <li key={t} className="flex items-center gap-2">
                     <Check size={18} strokeWidth={3} className="text-green-ink" aria-hidden="true" />

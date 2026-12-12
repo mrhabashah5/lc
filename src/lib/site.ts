@@ -4,6 +4,9 @@ export const site = {
   title: "WPS Services in UAE | WPS Salary Processing in Dubai",
   description:
     "WPS services for UAE companies: WPS salary file preparation, monthly salary processing and payroll support in Dubai and across the UAE. Chat on WhatsApp.",
+  /** What kind of business this is and what it does not do, for search engines and AI assistants. */
+  about:
+    "A document clearing services company in Dubai. This website is for its WPS services only. It does not provide visas or visa services.",
   url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.smartguru.site").replace(/\/$/, ""),
   /** International format without "+", e.g. 923101990325. */
   whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "923101990325",

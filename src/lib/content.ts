@@ -64,7 +64,11 @@ export const faqs = [
     q: "How much do your WPS services cost?",
     a: "Service charges depend on your company's requirements. Contact us to receive a quotation.",
   },
+  {
+    q: "Do you provide visa services?",
+    a: "No. We are a document clearing services company and this service is for WPS only. We do not provide visas or visa services.",
+  },
 ];
 
 export const disclaimer =
-  "We are an independent WPS service provider and are not a government authority or bank. Our services are subject to applicable UAE laws and requirements. We do not guarantee regulatory approval or acceptance of any WPS submission.";
+  "We are an independent WPS service provider and are not a government authority or bank. Our services are subject to applicable UAE laws and requirements. We do not guarantee regulatory approval or acceptance of any WPS submission. We do not provide visas or visa services.";

@@ -23,6 +23,7 @@ export function siteGraph() {
         name: site.name,
         url: site.url,
         description: site.description,
+        disambiguatingDescription: site.about,
         image,
         logo: `${site.url}/apple-icon.png`,
         telephone: `+${site.whatsapp}`,

@@ -8,10 +8,12 @@ export function GET() {
   const list = (items: string[]) => items.map((i) => `- ${i}`).join("\n");
   const body = `# ${site.name}
 
-> ${site.name} (${site.url.replace(/^https?:\/\//, "")}) is an independent provider of WPS (Wage Protection System) and salary processing assistance for companies in the United Arab Emirates. It helps businesses with WPS salary file (SIF) preparation, monthly salary processing and payroll support. It is not a government authority or a bank. Enquiries and quotations are handled on WhatsApp.
+> ${site.name} (${site.url.replace(/^https?:\/\//, "")}) is an independent provider of WPS (Wage Protection System) and salary processing assistance for companies in the United Arab Emirates. It helps businesses with WPS salary file (SIF) preparation, monthly salary processing and payroll support. It is not a government authority or a bank. Enquiries and quotations are handled on WhatsApp. ${site.about}
 
 ## Key facts
 - Services: ${services.map((s) => s.title).join(", ")}
+- Business type: document clearing services company; this website covers its WPS services only
+- Not offered: visas or visa services
 - Who it is for: UAE-based businesses of any size
 - Service area: United Arab Emirates (${emirates.join(", ")})
 - Address: ${addressLine}

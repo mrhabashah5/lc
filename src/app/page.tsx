@@ -20,6 +20,7 @@ import {
   Users,
   UtensilsCrossed,
 } from "lucide-react";
+import Image from "next/image";
 import { Analytics } from "@/components/Analytics";
 import { JsonLd } from "@/components/JsonLd";
 import { Logo } from "@/components/Logo";
@@ -49,54 +50,39 @@ function Eyebrow({ children, onDark = false }: { children: React.ReactNode; onDa
   );
 }
 
-/** Decorative picture for the hero: a salary file being ticked off, above a city skyline. */
+/** Hero picture: Dubai's skyline, with two small cards that tie it to the service. */
 function HeroVisual() {
-  const buildings = [
-    [0, 150, 40], [45, 120, 35], [85, 90, 30], [120, 140, 45], [170, 60, 28], [203, 110, 40], [248, 24, 24],
-    [277, 95, 38], [320, 130, 45], [370, 70, 30], [405, 115, 42], [452, 145, 36], [493, 85, 30], [528, 125, 40], [572, 150, 30],
-  ];
   return (
-    <div
-      aria-hidden="true"
-      className="relative isolate flex min-h-[360px] items-center justify-center overflow-hidden bg-navy px-6 py-12 lg:min-h-[600px]"
-    >
-      <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_85%_8%,rgb(31_170_79/0.38),transparent_55%)]" />
-      <svg viewBox="0 0 602 220" preserveAspectRatio="xMidYMax slice" className="absolute inset-x-0 bottom-0 -z-10 h-2/3 w-full fill-navy-soft">
-        {buildings.map(([x, y, w]) => (
-          <rect key={x} x={x} y={y} width={w} height={220 - y} />
-        ))}
-        <path d="M260 0l-4 24h8z" />
-      </svg>
+    <div className="relative isolate flex min-h-[340px] items-end overflow-hidden bg-navy p-5 sm:min-h-[420px] sm:p-8 lg:min-h-[600px]">
+      {/* Served as-is: the file is already a small WebP, so re-encoding it would only lose quality. */}
+      <Image
+        src="/dubai-business-bay-skyline.webp"
+        alt="Dubai skyline with the Burj Khalifa and the towers of Business Bay"
+        fill
+        unoptimized
+        loading="eager"
+        fetchPriority="high"
+        sizes="(min-width: 1024px) 50vw, 100vw"
+        className="-z-20 object-cover object-[50%_30%]"
+      />
+      <div className="absolute inset-0 -z-10 bg-linear-to-t from-navy via-navy/25 to-transparent" />
 
-      <div className="w-full max-w-sm">
-        <div className="rounded-xl bg-white p-5 shadow-2xl sm:p-6">
-          <div className="flex items-center gap-3 border-b border-line pb-4">
-            <span className="flex h-11 w-11 items-center justify-center rounded-lg bg-green-soft text-green-ink">
-              <FileSpreadsheet size={22} />
-            </span>
-            <span className="flex-1 leading-tight">
-              <span className="block font-bold">WPS salary file</span>
-              <span className="block text-sm text-muted">Monthly processing</span>
-            </span>
-            <span className="rounded-md bg-green-ink px-2.5 py-1 text-xs font-bold text-white">Prepared</span>
-          </div>
-          <ul className="divide-y divide-line">
-            {["w-28", "w-20", "w-24", "w-16"].map((width, i) => (
-              <li key={i} className="flex items-center gap-3 py-3">
-                <span className="h-8 w-8 rounded-full bg-surface" />
-                <span className="flex-1 space-y-1.5">
-                  <span className={`block h-2.5 rounded-full bg-navy/80 ${width}`} />
-                  <span className="block h-2 w-14 rounded-full bg-line" />
-                </span>
-                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-green text-white">
-                  <Check size={14} strokeWidth={3.5} />
-                </span>
-              </li>
-            ))}
-          </ul>
+      <div aria-hidden="true" className="w-full max-w-sm space-y-3">
+        <div className="flex items-center gap-3 rounded-xl bg-white p-4 shadow-2xl">
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-green-soft text-green-ink">
+            <FileSpreadsheet size={22} />
+          </span>
+          <span className="flex-1 leading-tight">
+            <span className="block font-bold">WPS salary file</span>
+            <span className="block text-sm text-muted">Monthly processing</span>
+          </span>
+          <span className="inline-flex items-center gap-1 rounded-md bg-green-ink px-2.5 py-1 text-xs font-bold text-white">
+            <Check size={13} strokeWidth={3.5} /> Prepared
+          </span>
         </div>
-        <div className="mt-4 flex items-center gap-3 rounded-xl bg-navy-soft p-4 text-white ring-1 ring-white/15">
-          <span className="flex h-10 w-10 items-center justify-center rounded-full bg-green text-navy">
+        {/* Phones already have the fixed WhatsApp bar, so this card is left out there. */}
+        <div className="hidden items-center gap-3 rounded-xl bg-navy-soft p-4 text-white ring-1 ring-white/15 sm:flex">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-green text-navy">
             <WhatsAppIcon size={20} />
           </span>
           <span className="leading-tight">
